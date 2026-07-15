@@ -1,0 +1,111 @@
+{
+  "case": "TNBC refractory to Dato-DXd (Trop-2 ADC)",
+  "module": "D - Structural Assembly (retrieval + protocol)",
+  "primary_target": {
+    "antigen": "LIV-1 / ZIP6",
+    "gene": "SLC39A6",
+    "uniprot": "Q13433",
+    "length_aa": 755,
+    "signal_peptide": "1-28",
+    "mature_chain": "29-755",
+    "membrane_topology": {
+      "note": "6-TM zinc transporter (ZIP family), per UniProt Q13433 feature table (6 TRANSMEM helices). Large N-terminal ectodomain, then TM helices with short extracellular/cytoplasmic loops.",
+      "extracellular_regions": [
+        "29-325 (large N-terminal ectodomain, ADC-accessible)",
+        "377-423",
+        "679-686",
+        "746-755"
+      ],
+      "transmembrane": [
+        "326-346",
+        "356-376",
+        "424-444",
+        "658-678",
+        "687-707",
+        "725-745"
+      ],
+      "cytoplasmic": [
+        "347-355",
+        "445-657",
+        "708-724"
+      ]
+    },
+    "adc_accessible_epitope": {
+      "ectodomain_ranges": "29-325 (N-terminal extracellular domain, after signal peptide cleavage)",
+      "rationale": "ADCs bind only cell-surface-exposed regions. The dominant ADC-targetable region of ZIP6 is the large N-terminal ectodomain (res 29-325); other extracellular loops are short (<50 aa) and largely membrane-proximal.",
+      "length_aa": 297
+    },
+    "alphafold_model": {
+      "entry": "AF-Q13433-F1",
+      "version": "v6",
+      "global_plddt": 60.44,
+      "note": "Full-length monomer model. pLDDT is modest overall (membrane transporter + long disordered stretches in ectodomain, e.g. His-rich 95-186). Ectodomain contains disordered regions (95-186, 202-246) that will be low-confidence; the folded epitope core should be validated by co-folding.",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q13433-F1-model_v6.cif"
+    },
+    "existing_antibody_structure": "NONE. No PDB/experimental structure of any anti-LIV-1 antibody (incl. ladiratuzumab) exists (PDB uniprot search Q13433 -> 0; PubMed ladiratuzumab structure -> 0). LIV-1 Fab must be built de novo on a humanized IgG1 Fab template."
+  },
+  "backup_targets": {
+    "B7-H3 / CD276": {
+      "uniprot": "Q5ZPR3",
+      "pdb_structures": {
+        "4I0K": "Mouse CD276 (B7-H3) IgV+IgC ectodomain, X-ray 2.97A (antigen-only reference)",
+        "9LY5": "anti-B7H3 antibody 20G5 Fab + human B7-H3 (IgC) complex, cryo-EM 2.98A -- ANTIBODY-ANTIGEN COMPLEX",
+        "9LY6": "anti-B7H3 20G5 (Fab')2 + B7-H3 complex, cryo-EM",
+        "9LME": "checkpoint regulator + nanobody, X-ray 2.4A"
+      },
+      "reference_therapeutic_ab": "enoblituzumab (MGA271) - sequence not in PDB; 20G5 Fab (9LY5) provides a usable experimental VH/VL + epitope template",
+      "usable_complex_template": "9LY5"
+    },
+    "ROR1": {
+      "uniprot": "Q01973",
+      "pdb_structures": {
+        "6BA5": "R11 Fv + ROR1 Kringle domain, X-ray -- ANTIBODY-ANTIGEN COMPLEX",
+        "6BAN": "R11 Fv + ROR1 Kringle domain (2nd form)",
+        "5Z55": "ROR1 Kringle domain, NMR solution structure",
+        "6TU9": "ROR1 domain",
+        "7TNG": "ROR1 Kringle domain"
+      },
+      "reference_therapeutic_ab": "cirmtuzumab/zilovertamab (anti-Frizzled CRD); R11 (6BA5) targets the ROR1 Kringle domain and provides an experimental Fv + Kringle epitope template",
+      "usable_complex_template": "6BA5"
+    }
+  },
+  "antibody_scaffold": {
+    "liv1": {
+      "strategy": "No anti-LIV-1 structure exists. Use a humanized IgG1 Fab framework as the design scaffold and graft/redesign CDRs against the LIV-1 ectodomain epitope.",
+      "recommended_template": "Trastuzumab Fab, PDB 1N8Z (canonical humanized IgG1/kappa Fab; well-behaved VH3/Vk1 framework) OR the 20G5 Fab from 9LY5 (fully human framework).",
+      "format": "IgG1 (ADC standard - stable, effector-competent; deconjugatable cysteines or site-specific conjugation)."
+    },
+    "b7h3": "Use experimental 20G5 Fab VH/VL from 9LY5 directly as scaffold + epitope reference.",
+    "ror1": "Use experimental R11 Fv from 6BA5 directly as scaffold + Kringle-domain epitope reference."
+  },
+  "folding_and_design_protocol": [
+    "STEP 1 - Antigen ectodomain fold (GPU/NIM): Fold LIV-1 ectodomain (res 29-325, liv1_ectodomain.fasta) with AlphaFold2 or ESMFold2 NIM. Alternatively crop the retrieved AF-Q13433-F1 model to 29-325. Expect low confidence in disordered stretches (95-186, 202-246); focus interface design on ordered epitope subregions (e.g. ~247-325 + ordered N-terminal segments).",
+    "STEP 2 - Antibody-antigen co-fold (GPU/NIM): Co-fold the Fab VH+VL + antigen ectodomain as a single multi-chain input with Boltz-2 or Chai-1 (single FASTA with VH, VL, antigen records; e.g. cofold_b7h3_20G5_complex.fasta). For LIV-1, co-fold the humanized template Fab VH/VL + liv1_ectodomain. Rank poses by ipTM/pTM and interface pLDDT.",
+    "STEP 3 - Interface redesign / affinity maturation (GPU/NIM): Run ProteinMPNN on the co-folded complex, holding the antigen epitope fixed and redesigning CDR/paratope (interface) residues only. Fix framework; restrict redesign to CDR loops (Kabat/Chothia CDR-H1/H2/H3, L1/L2/L3).",
+    "STEP 4 - Validate designs (GPU/NIM): Re-fold each redesigned Fab+antigen complex with Boltz-2/Chai-1 (or AlphaFold2-multimer). Accept designs improving interface pLDDT and ipTM vs baseline; self-consistency check by re-folding the redesigned Fab monomer (pLDDT).",
+    "STEP 5 - Optional affinity ranking: Boltz-2 binding-affinity head (if enabled) to rank redesigned binders; or compute interface metrics (buried SASA, contact count, shape complementarity) from the predicted complexes.",
+    "STEP 6 - Assemble ADC: Graft accepted VH/VL back into full IgG1, select conjugation site/linker-payload (topoisomerase-I payload class as Dato-DXd alternative, or a distinct MoA payload to bypass Dato-DXd resistance)."
+  ],
+  "gpu_steps": [
+    "STEP 1 antigen ectodomain fold (AlphaFold2/ESMFold2 NIM) - GPU",
+    "STEP 2 antibody-antigen co-fold (Boltz-2/Chai-1 NIM) - GPU",
+    "STEP 3 ProteinMPNN interface redesign - GPU",
+    "STEP 4 re-fold validation (Boltz-2/Chai-1/AF2-multimer NIM) - GPU"
+  ],
+  "retrieved_pdb_ids": [
+    "4I0K",
+    "9LY5",
+    "9LY6",
+    "9LME",
+    "6BA5",
+    "6BAN",
+    "5Z55",
+    "6TU9",
+    "7TNG"
+  ],
+  "input_files_for_folding": {
+    "liv1_ectodomain.fasta": "PRIMARY antigen input - LIV-1 ectodomain 29-325 for Step 1/2",
+    "cofold_b7h3_20G5_complex.fasta": "ready co-fold input (B7-H3 backup)",
+    "cofold_ror1_R11_complex.fasta": "ready co-fold input (ROR1 backup)"
+  }
+}

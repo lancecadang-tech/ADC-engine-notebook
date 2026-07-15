@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# regenerated figure outputs (source is src/figures/make_figures.py)
+fig*.png

@@ -1,0 +1,6 @@
+# Runtime for the standalone pieces (folding client + figure regeneration).
+# The engine orchestrator itself runs inside a Claude Science session, which
+# provides the `host` object and MCP connectors.
+httpx>=0.28
+numpy>=1.24
+matplotlib>=3.7

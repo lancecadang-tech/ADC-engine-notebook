@@ -1,0 +1,11 @@
+{
+  "model": "Boltz-2 (NVIDIA BioNeMo NIM)",
+  "complex": "anti-B7-H3 Fab (20G5) + CD276 ectodomain (PDB 9LY5 sequences)",
+  "iptm": 0.5469192266464233,
+  "ptm": 0.6310725212097168,
+  "complex_plddt": 0.8789421916007996,
+  "confidence_score": 0.8125376105308533,
+  "protein_iptm": [
+    0.5469192266464233
+  ]
+}

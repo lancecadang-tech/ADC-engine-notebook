@@ -1,0 +1,89 @@
+{
+  "dato_dxd_composition": {
+    "antibody_target": "TROP2 (TACSTD2) \u2014 humanized anti-trophoblast cell-surface antigen-2 IgG1 mAb (datopotamab). ChEMBL: DATOPOTAMAB DERUXTECAN = CHEMBL4297939, molecule_type 'Antibody drug conjugate', max_phase 3.",
+    "payload": "DXd (MAAA-1181a), an exatecan derivative; released cytotoxic warhead, drug-to-antibody ratio ~4.",
+    "payload_moa": "Topoisomerase I (TOP1) inhibitor \u2014 traps the TOP1-DNA cleavage complex causing DNA double-strand breaks and apoptosis (same class as SN-38, exatecan, camptothecins).",
+    "linker": "Cleavable protease-sensitive tetrapeptide (GGFG) maleimide linker, cleaved in the lysosome; membrane-permeable released DXd gives a bystander effect on neighbouring TROP2-negative cells."
+  },
+  "payload_moa_to_avoid": [
+    "Topoisomerase I (TOP1) inhibitors \u2014 camptothecin/exatecan class",
+    "DXd (deruxtecan warhead, exatecan derivative)",
+    "SN-38 (active metabolite of irinotecan)",
+    "Exatecan and other camptothecin analogues"
+  ],
+  "cross_resistant_adcs": [
+    "Trastuzumab deruxtecan (T-DXd, Enhertu) \u2014 identical DXd/TOP1i payload; documented cross-resistance to DXd and SN-38",
+    "Sacituzumab govitecan (SG, Trodelvy) \u2014 SN-38/TOP1i payload AND same TROP2 antigen as Dato-DXd (double overlap)",
+    "Other TOP1i ADCs (e.g., exatecan-based OBI-992, SKB264/sac-TMT) share payload cross-resistance; TROP2-targeted ones also share antigen risk"
+  ],
+  "resistance_buckets": [
+    {
+      "bucket": "Antigen-level (TROP2 / TACSTD2)",
+      "mechanism": "Downregulation or loss of surface TROP2 reduces ADC binding/uptake. Dato-DXd-resistant lines show TROP2 downregulation; TROP2 RNA/protein correlate with Dato-DXd sensitivity in breast-cancer PDX and TROP2 re-expression rescues activity in resistant isogenic lines. TROP2 is pharmacologically labile (AKT/RSK/p38 inhibitors lower it; tamoxifen raises it via TFEB) and highly heterogeneous at single-cell level. Caveat: on CTCs, targeted epitopes are NOT commonly downregulated at acquired clinical resistance and baseline TROP2 does not predict response depth.",
+      "evidence": "Strong preclinical/translational, mixed clinical. TROP2 downregulation in Dato-DXd-resistant lines (OBI-992); TROP2 correlates with response + rescue by re-expression (CCR-24-1948); drug-induced TROP2 modulation (Kobayashi); heterogeneity/epitope retention (CTC PNAS).",
+      "design_implication": "Do not rely on TROP2 alone in the resistant setting; use an orthogonal antigen or a bispecific/dual-antigen ADC so TROP2-low cells stay addressable. If TROP2 is retained (common clinically), the antigen can be reused and resistance is payload-driven.",
+      "citations": [
+        "PMID: 40082588; DOI: 10.1038/s41598-025-92697-z",
+        "PMID: 39585341; DOI: 10.1158/1078-0432.CCR-24-1948",
+        "PMID: 35882754; DOI: 10.1007/s12282-022-01389-3",
+        "PMID: 42308036; DOI: 10.1073/pnas.2601563123"
+      ]
+    },
+    {
+      "bucket": "Payload-level / DNA-damage response (SLFN11, TOP1 mutation, DDR)",
+      "mechanism": "SLFN11 silencing/loss is the canonical resistance biomarker for TOP1 (and TOP2/platinum/PARP) inhibitors: SLFN11 enforces an irreversible replication block after DNA damage, so its loss (often epigenetic) blunts DXd/SN-38 killing; high SLFN11 sensitizes to SN-38. Independently, acquired TOP1 target mutations (S57C, R364H, W401C, G359E) arise on-treatment in ~13% of ADC-progressing metastatic breast cancers and drive clinical cross-resistance across TOP1i-ADCs.",
+      "evidence": "Strong. SLFN11 as pan-cancer TOP1i/DDR biomarker (BJC review; SLFN11 workshop); SLFN11 governs SN-38 response (functional study); TOP1 mutations at ADC progression with cross-resistance (CCR-24-2771 clinical genotyping).",
+      "design_implication": "Avoid the entire TOP1i payload class. Choose a payload not dependent on SLFN11/DDR \u2014 microtubule inhibitors (auristatins, maytansinoids) or transcription/other non-DDR mechanisms \u2014 so SLFN11-silenced, TOP1-mutant tumours are re-sensitized.",
+      "citations": [
+        "PMID: 34294893; DOI: 10.1038/s41416-021-01476-w",
+        "PMID: 28969705; DOI: 10.1186/s12967-017-1296-3",
+        "DOI: 10.1097/CAD.0000000000000151 (Anticancer Drugs)",
+        "PMID: 39745368; DOI: 10.1158/1078-0432.CCR-24-2771"
+      ]
+    },
+    {
+      "bucket": "Efflux / multidrug resistance (ABCG2/BCRP, ABCB1/P-gp)",
+      "mechanism": "Released DXd and SN-38 are substrates of ABC efflux pumps. DXd/T-DXd-resistant lines markedly upregulate ABCG2 (BCRP) and/or ABCB1 (P-gp); knockdown or pharmacological inhibition restores payload sensitivity. BCRP upregulation seen in both SG-resistant and Dato-DXd-resistant cells. A 27-payload high-throughput screen confirmed several payload classes are ABC substrates, whereas modified anthracyclines (nemorubicin/PNU-159682) are poorly effluxed.",
+      "evidence": "Strong preclinical. ABCG2/ABCB1 drive T-DXd/DXd/SN-38 cross-resistance, inhibition rescues (Cancer Sci 2025); BCRP up in SG- and Dato-DXd-resistant cells (OBI-992); systematic payload-transporter screen (bioRxiv + Cancer Drug Resist 2025).",
+      "design_implication": "Pick a payload that is a poor ABCG2/ABCB1 substrate (avoid PBD pan-substrates; modified anthracyclines/PNU-159682 evade efflux) or an efflux-resistant warhead. Efflux gives class-wide cross-resistance to camptothecin payloads, reinforcing the switch off TOP1i.",
+      "citations": [
+        "PMID: 41548044; DOI: 10.1111/cas.70319",
+        "PMID: 40082588; DOI: 10.1038/s41598-025-92697-z",
+        "PMID: 40501953; DOI: 10.1101/2025.05.22.651305",
+        "PMID: 41668804; DOI: 10.20517/cdr.2025.151"
+      ]
+    },
+    {
+      "bucket": "Linker / internalization / lysosomal trafficking",
+      "mechanism": "Efficacy needs antigen binding -> internalization -> lysosomal linker cleavage -> payload release. Failed internalization, impaired lysosomal function, or altered payload release cause resistance independent of antigen level. Some T-DXd/DXd-resistant models retain antigen and intact internalization yet resist purely via downstream payload handling (efflux), so trafficking and payload buckets can act together or separately.",
+      "evidence": "Moderate \u2014 mechanistic review plus supporting models. ADC resistance review enumerates failed internalization and impaired lysosomal function; T-DXd-resistant lines with preserved internalization localize resistance downstream.",
+      "design_implication": "Engineer linker/antibody for efficient internalization and robust lysosomal cleavage; if trafficking is impaired, favour a highly membrane-permeable payload with strong bystander effect, or a linker cleavable by an alternative (tumour-enriched extracellular) protease so delivery does not depend solely on lysosomal processing.",
+      "citations": [
+        "PMID: 37298631; DOI: 10.3390/ijms24119674",
+        "PMID: 41548044; DOI: 10.1111/cas.70319"
+      ]
+    },
+    {
+      "bucket": "Signaling bypass / apoptosis & ferroptosis evasion",
+      "mechanism": "Even with payload delivered, cells evade the death signal. In HER2-low breast cancer a circular RNA crVDAC3 stabilizes HSPB1 and suppresses ferroptosis, conferring T-DXd resistance; its knockdown restores ROS/iron-driven ferroptotic death. Downstream apoptosis-evasion and adaptive survival signaling more broadly blunt DNA-damage killing.",
+      "evidence": "Moderate \u2014 one strong mechanistic study plus reviews. crVDAC3-HSPB1 ferroptosis axis (Drug Resist Updat 2024); ADC reviews note apoptosis-evasion/bypass signaling.",
+      "design_implication": "Combine the next ADC with an agent that re-arms cell death (ferroptosis inducer, BH3-mimetic/apoptosis sensitizer, or targeted-signaling inhibitor), or pick a payload with a distinct death mechanism to bypass the acquired evasion program.",
+      "citations": [
+        "PMID: 39243601; DOI: 10.1016/j.drup.2024.101126",
+        "PMID: 37298631; DOI: 10.3390/ijms24119674"
+      ]
+    }
+  ],
+  "orthogonal_payload_classes": [
+    "Microtubule inhibitors \u2014 auristatins (MMAE/vedotin, MMAF)",
+    "Maytansinoids (DM1/emtansine, DM4/ravtansine)",
+    "Modified anthracyclines / efflux-evading warheads (e.g., PNU-159682/nemorubicin) \u2014 note TOP2i shares SLFN11 dependence, pair with SLFN11 assessment",
+    "RNA polymerase II / transcription inhibitors (e.g., amanitin-class)",
+    "Non-camptothecin, non-DDR warheads not reliant on SLFN11/TOP1 or ABCG2/ABCB1 efflux"
+  ],
+  "abandon_trop2": "Conditional \u2014 do NOT reflexively abandon TROP2. The dominant, best-documented Dato-DXd resistance route here is PAYLOAD-level (TOP1i class): SLFN11 silencing, TOP1 mutations, and ABCG2/ABCB1 efflux, all of which cross-resist T-DXd and SG regardless of antigen. TROP2 is frequently RETAINED at acquired resistance (CTC data), so re-targeting TROP2 with a NON-TOP1i payload is rational, even preferred. Abandon/augment TROP2 only with molecular evidence of TROP2 downregulation/loss or marked heterogeneity in that patient's tumour, then switch to an orthogonal antigen or bispecific/dual-antigen ADC. Design-engine rule: ALWAYS switch payload MoA off the TOP1i class; switch antigen only if TROP2 loss/heterogeneity is documented.",
+  "artifacts": [
+    "resistance_decode.json",
+    "resistance_decode.md"
+  ]
+}

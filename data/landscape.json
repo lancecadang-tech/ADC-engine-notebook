@@ -1,0 +1,149 @@
+{
+  "case": "TNBC refractory to datopotamab deruxtecan (Dato-DXd)",
+  "proposed_design": {
+    "target_primary": "LIV-1 (SLC39A6)",
+    "target_backups": [
+      "B7-H3 (CD276)",
+      "ROR1"
+    ],
+    "payload_primary": "MMAF (auristatin, non-TOP1i)",
+    "payload_backups": [
+      "duocarmycin",
+      "PBD"
+    ],
+    "linker": "non-cleavable maleimidocaproyl (MC)",
+    "dar": "site-specific DAR4"
+  },
+  "approved_adcs_breast": [
+    {
+      "drug": "Trastuzumab emtansine (T-DM1, Kadcyla)",
+      "target": "HER2",
+      "payload": "DM1 (maytansinoid, anti-microtubule)",
+      "approval": "2013-02-22",
+      "fda_app": "BLA125427"
+    },
+    {
+      "drug": "Trastuzumab deruxtecan (T-DXd, Enhertu)",
+      "target": "HER2 / HER2-low",
+      "payload": "DXd (deruxtecan, TOP1 inhibitor)",
+      "approval": "2019-12-20",
+      "fda_app": "BLA761139"
+    },
+    {
+      "drug": "Sacituzumab govitecan (SG, Trodelvy)",
+      "target": "TROP2",
+      "payload": "SN-38 (TOP1 inhibitor)",
+      "approval": "2020-04-22",
+      "fda_app": "BLA761115"
+    },
+    {
+      "drug": "Datopotamab deruxtecan (Dato-DXd, Datroway)",
+      "target": "TROP2",
+      "payload": "DXd (deruxtecan, TOP1 inhibitor)",
+      "approval": "2025-01-17",
+      "fda_app": "BLA761394"
+    }
+  ],
+  "soc_sequence": "Metastatic TNBC ADC sequence today is dominated by TOP1-inhibitor payloads: sacituzumab govitecan (TROP2/SN-38) after >=1 prior chemo (ASCENT), and trastuzumab deruxtecan (HER2-low/DXd) for the HER2-low subset (DESTINY-Breast04/06). Datopotamab deruxtecan (TROP2/DXd) is the newest TROP2 ADC. A patient refractory to Dato-DXd has typically already seen, or is cross-resistant to, the TROP2/TOP1i axis. A post-Dato-DXd ADC therefore slots AFTER the TOP1i-ADC line, where the unmet need is a mechanistically distinct payload against a different antigen.",
+  "target_competition": [
+    {
+      "target": "LIV-1 (SLC39A6)",
+      "agents": [
+        "ladiratuzumab vedotin (SGN-LIV1A, MMAE) - Seagen/Pfizer",
+        "BRY812 (LIV-1 ADC, early)"
+      ],
+      "ncts": [
+        "NCT01969643",
+        "NCT03310957",
+        "NCT04032704",
+        "NCT01042379",
+        "NCT06362590",
+        "NCT07311538"
+      ],
+      "status_note": "LIV-1 is validated-but-open. Ladiratuzumab vedotin (MMAE auristatin ADC) was the lead LIV-1 ADC; its dedicated Phase 2 monotherapy basket (NCT04032704, n=205, Seagen) was TERMINATED and the pembrolizumab-combo first-line TNBC study (NCT03310957) completed but did not advance to registration - the program stalled on a tolerability/therapeutic-index ceiling (auristatin-class AEs: neutropenia, peripheral neuropathy, fatigue), NOT on lack of target expression. FIH dose-finding (NCT01969643) confirmed LIV-1 as a druggable TNBC antigen. Only early/regional entrants (BRY812, NCT07311538) are active.",
+      "intensity": "LOW-MODERATE (validated antigen, incumbent stalled on tolerability, few active competitors)"
+    },
+    {
+      "target": "B7-H3 (CD276)",
+      "agents": [
+        "ifinatamab deruxtecan (I-DXd, DS-7300, TOP1i/DXd) - Daiichi/Merck",
+        "MGC018/vobramitamab duocarmazine (duocarmycin) - MacroGenics (TERMINATED)",
+        "IDE034",
+        "NEOK001 (B7-H3/ROR1 bispecific ADC)"
+      ],
+      "ncts": [
+        "NCT06330064",
+        "NCT06780085",
+        "NCT07630974",
+        "NCT03729596",
+        "NCT07503808",
+        "NCT07612176"
+      ],
+      "status_note": "B7-H3 is a hot solid-tumor antigen with a broad Daiichi/Merck program around ifinatamab deruxtecan (I-DXd). CAVEAT: I-DXd uses a DXd (TOP1-inhibitor) payload - the SAME class as Dato-DXd/T-DXd/SG - carrying cross-resistance risk in a TOP1i-refractory patient. The duocarmycin B7-H3 ADC MGC018 (NCT03729596, n=143) was TERMINATED. Competitively intense but dominated by TOP1i chemistry; a non-TOP1i B7-H3 ADC is relatively open.",
+      "intensity": "HIGH (crowded, but dominated by TOP1i payload - cross-resistance caveat)"
+    },
+    {
+      "target": "ROR1",
+      "agents": [
+        "zilovertamab vedotin (MK-2140, MMAE) - Merck/VelosBio",
+        "NBE-002 (anthracycline ADC) - NBE-Therapeutics (TERMINATED)",
+        "TQB2101",
+        "NEOK001 (B7-H3/ROR1 bispecific ADC)"
+      ],
+      "ncts": [
+        "NCT03833180",
+        "NCT04504916",
+        "NCT06717347",
+        "NCT05139017",
+        "NCT04441099",
+        "NCT07612176"
+      ],
+      "status_note": "ROR1 ADC development is centered on heme malignancies. Zilovertamab vedotin (MMAE) reached Phase 3 in lymphoma (NCT06717347 R-CHP DLBCL; NCT05139017 MCL) but its solid-tumor Phase 2 (VLS-101, NCT04504916, n=102) was TERMINATED and the ROR1 solid-tumor ADC NBE-002 (NCT04441099) was TERMINATED at n=12. ROR1 in TNBC is early/unproven - validated in heme, largely untested and open in solid tumors.",
+      "intensity": "MODERATE in heme (Phase 3), LOW/unproven in TNBC solid-tumor setting"
+    },
+    {
+      "target": "TROP2 (index / cross-resistance reference)",
+      "agents": [
+        "datopotamab deruxtecan (Dato-DXd, DXd)",
+        "sacituzumab govitecan (SN-38)"
+      ],
+      "ncts": [
+        "NCT05104866",
+        "NCT05374512",
+        "NCT05629585",
+        "NCT03401385"
+      ],
+      "status_note": "Dato-DXd Phase 3 program: TROPION-Breast01 (NCT05104866), TROPION-Breast02 (NCT05374512, 1L TNBC), and combination studies (NCT05629585). This is the reference axis our case is REFRACTORY to; both approved TROP2 ADCs carry TOP1i payloads, so post-Dato-DXd progression implies likely TROP2/TOP1i-axis exhaustion.",
+      "intensity": "SATURATED (two approved TROP2/TOP1i ADCs - the space we are exiting)"
+    }
+  ],
+  "white_space_thesis": "The metastatic TNBC ADC market is saturated with TOP1-inhibitor payloads: sacituzumab govitecan (SN-38), trastuzumab deruxtecan (DXd) and datopotamab deruxtecan (DXd) are ALL topoisomerase-1-inhibitor ADCs. A patient refractory to Dato-DXd has, by definition, failed the TROP2/TOP1i axis and is at high risk of payload-class cross-resistance to the remaining TOP1i ADCs (including the leading B7-H3 agent I-DXd). The white space is a mechanistically ORTHOGONAL ADC: a non-TOP1i payload (auristatin MMAF, or DNA-alkylator duocarmycin/PBD) against an antigen that is NOT TROP2/HER2. LIV-1 (SLC39A6) fits precisely - antigen-validated in TNBC, its only advanced incumbent (ladiratuzumab vedotin) stalled on tolerability rather than target failure, and no site-specific-DAR MMAF-payload LIV-1 ADC has been registered. Combining a distinct antigen, a distinct payload mechanism, and engineering that fixes the incumbent's therapeutic-index problem (site-specific homogeneous DAR4 + non-cleavable MC linker) defines a defensible niche in the explicit post-TOP1i-failure line.",
+  "differentiation_summary": "Design differentiates on THREE axes at once. (1) ANTIGEN: LIV-1 avoids saturated TROP2/HER2; validated in TNBC with no registered ADC. (2) PAYLOAD MECHANISM: MMAF (anti-microtubule) - or duocarmycin/PBD (DNA damage) - is orthogonal to the TOP1i payload the patient is refractory to, addressing payload cross-resistance; precedent exists (T-DM1 = anti-microtubule maytansinoid; auristatins across approved ADCs). (3) ENGINEERING: site-specific DAR4 gives a homogeneous, higher-therapeutic-index product versus the heterogeneous conjugation of the stalled ladiratuzumab vedotin, and the non-cleavable MC linker (T-DM1 precedent) limits premature systemic payload release - the plausible root cause of the auristatin tolerability ceiling. Charged, membrane-impermeable MMAF paired with a non-cleavable linker further reduces bystander/off-target toxicity vs MMAE.",
+  "regulatory_precedent": {
+    "non_cleavable_linker": "Established - T-DM1 (Kadcyla, BLA125427, 2013) uses a non-cleavable SMCC/MCC linker; approved and marketed.",
+    "anti_microtubule_payload": "Established - T-DM1 (maytansinoid DM1) and auristatin (MMAE/MMAF) payloads approved across multiple ADCs.",
+    "auristatin_class": "Multiple auristatin ADCs approved; class tolerability (neutropenia, peripheral neuropathy; ocular for MMAF) is characterized.",
+    "site_specific_conjugation": "CMC matter, not a novel-mechanism hurdle; no first-in-class regulatory barrier expected."
+  },
+  "development_risks": [
+    "Payload-class tolerability ceiling: ladiratuzumab vedotin (LIV-1/MMAE) stalled on auristatin-class AEs; MMAF adds ocular toxicity risk. The DAR4/site-specific/non-cleavable strategy must demonstrably widen the therapeutic index or the design repeats the incumbent's failure (NCT04032704 terminated).",
+    "LIV-1 target-validation gap: antigen expression in TNBC is established but no LIV-1 ADC has shown registration-grade efficacy - target-level efficacy risk remains unretired.",
+    "Cross-resistance is payload-hypothesized, not proven: benefit of a non-TOP1i payload in TOP1i-refractory TNBC is mechanistically rational but needs a prospective biomarker-selected post-Dato-DXd trial to validate.",
+    "B7-H3 backup carries TOP1i cross-resistance (I-DXd is DXd-based); a B7-H3 pivot must retain a non-TOP1i payload.",
+    "ROR1 in solid tumors is unproven and littered with terminations (NBE-002 NCT04441099; VLS-101 solid-tumor NCT04504916) - weakest backup for TNBC.",
+    "Competitive timing: B7-H3 (I-DXd) and TROP2 spaces move fast; a LIV-1 program must reach a biomarker-defined post-TOP1i niche before fast-follower entrants (e.g. BRY812).",
+    "Regulatory pathway needs an operationalized refractory population: 'refractory to Dato-DXd' must be an enrollable, LIV-1-selected population with clear prior-line definition for a registrational endpoint."
+  ],
+  "literature_anchors": [
+    {
+      "pmid": "35171746",
+      "title": "Ladiratuzumab vedotin for metastatic triple negative cancer: preliminary results, key challenges, and clinical potential",
+      "journal": "Expert Opin Investig Drugs",
+      "doi": "10.1080/13543784.2022.2042252"
+    }
+  ],
+  "artifacts": [
+    "landscape.json",
+    "landscape.md"
+  ]
+}

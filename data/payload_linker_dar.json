@@ -1,0 +1,108 @@
+{
+  "payload_classes_evaluated": [
+    {
+      "class": "Auristatins (microtubule inhibitors)",
+      "mechanism": "Tubulin polymerization inhibitors; bind vinca domain of beta-tubulin, block microtubule assembly -> G2/M mitotic arrest -> apoptosis. Mechanistically independent of TOP1/DNA damage.",
+      "representative_warheads": [
+        "MMAE (monomethyl auristatin E, CID 11542188, ChEMBL4594216 'vedotin')",
+        "MMAF (monomethyl auristatin F, CID 10395173)"
+      ],
+      "slfn11_independent": true,
+      "efflux_substrate": "MMAE = P-gp/MDR1 substrate (XLogP 4.1, membrane-permeable, bystander-active) -> vulnerable if ABCB1 driving resistance. MMAF = charged C-terminal Phe-COOH, XLogP 2.1, cell-impermeable & POOR P-gp substrate -> efflux-resistant, minimal bystander.",
+      "orthogonality_score": "HIGH (mechanism fully orthogonal to TOP1i; MMAF also efflux-orthogonal)",
+      "clinical_precedent": "MMAE: brentuximab/polatuzumab/enfortumab/tisotumab vedotin (approved); LIV-1-MMAE ladiratuzumab vedotin stalled on tolerability (PMID 41030069). MMAF: belantamab mafodotin (approved BCMA)."
+    },
+    {
+      "class": "Maytansinoids (microtubule inhibitors)",
+      "mechanism": "Vinca-domain tubulin inhibitors (maytansine analogs); suppress microtubule dynamics -> mitotic arrest. DNA-damage/TOP1-independent.",
+      "representative_warheads": [
+        "DM1 (mertansine, CID 11343137)",
+        "DM4 (ravtansine/soravtansine, CID 11686439)"
+      ],
+      "slfn11_independent": true,
+      "efflux_substrate": "Both are recognized P-gp substrates (moderate XLogP ~2.2); DM1 (non-cleavable SMCC) less bystander, DM4 (cleavable disulfide) more bystander. Efflux liability intermediate.",
+      "orthogonality_score": "HIGH on mechanism; MODERATE on efflux (P-gp substrates)",
+      "clinical_precedent": "DM1: T-DM1 (Kadcyla, approved HER2). DM4: mirvetuximab soravtansine (Elahere, approved FRalpha)."
+    },
+    {
+      "class": "Pyrrolobenzodiazepine (PBD) dimers (DNA minor-groove crosslinkers)",
+      "mechanism": "Sequence-selective covalent binding to guanine N2 in DNA minor groove; bifunctional dimers form interstrand crosslinks that do not distort the helix (evade repair) -> replication block, apoptosis. Ultra-potent (sub-nM). No TOP1 involvement.",
+      "representative_warheads": [
+        "SG3199 (released warhead of tesirine, CID 90132565)",
+        "talirine PBD / SGD-1882 (CID 45257190)"
+      ],
+      "slfn11_independent": true,
+      "efflux_substrate": "PBD warheads generally weaker P-gp substrates than camptothecins; potency so high (pM-nM) that residual efflux is largely overcome. Lipophilic, membrane-permeable -> bystander-capable.",
+      "orthogonality_score": "VERY HIGH (crosslink mechanism fully orthogonal; low SLFN11 dependence; potency overrides efflux)",
+      "clinical_precedent": "Loncastuximab tesirine (Zynlonta, approved CD19). Note narrow therapeutic index; several PBD ADCs failed on tox (PMID 38212321, 32543981)."
+    },
+    {
+      "class": "Indolinobenzodiazepine (IGN) dimers (DNA alkylator, mono-imine)",
+      "mechanism": "DNA minor-groove alkylator; mono-imine IGN alkylates without crosslinking -> better tolerability than bis-imine PBD while retaining high potency. TOP1-independent.",
+      "representative_warheads": [
+        "DGN549 / IGN family (ImmunoGen)"
+      ],
+      "slfn11_independent": true,
+      "efflux_substrate": "Designed for reduced MDR liability; potent (sub-nM). Bystander depends on linker.",
+      "orthogonality_score": "VERY HIGH (mechanism + potency); improved TI vs PBD",
+      "clinical_precedent": "Emerging (e.g., IMGN632/pivekimab in AML trials). PMID 31742408."
+    },
+    {
+      "class": "Duocarmycins (DNA minor-groove alkylators)",
+      "mechanism": "Cyclopropane ring alkylates adenine N3 in AT-rich minor groove -> irreversible DNA adduct, apoptosis. Independent of TOP1 and topoisomerases.",
+      "representative_warheads": [
+        "seco-DUBA / duocarmazine (CID 46240929)",
+        "duocarmycin A (CID 11762918)"
+      ],
+      "slfn11_independent": true,
+      "efflux_substrate": "seco-DUBA moderately lipophilic (XLogP ~5.3) -> membrane-permeable, bystander-active; not a strong camptothecin-type efflux substrate.",
+      "orthogonality_score": "HIGH (alkylation orthogonal to TOP1i; bystander-capable)",
+      "clinical_precedent": "Trastuzumab duocarmazine (SYD985) advanced Phase 3 in HER2+ mBC (PMID 31563805, 39442070); ocular tox noted."
+    },
+    {
+      "class": "Alpha-amanitin (RNA polymerase II inhibitor)",
+      "mechanism": "Binds RNA Pol II bridge helix, blocks translocation -> shuts down mRNA transcription -> apoptosis. Active in slow/non-dividing cells; completely orthogonal to DNA-damage & mitotic pathways.",
+      "representative_warheads": [
+        "alpha-amanitin (CID 9543442)"
+      ],
+      "slfn11_independent": true,
+      "efflux_substrate": "Highly hydrophilic (XLogP -4.4, TPSA 400, MW 919) -> NOT membrane-permeable, NOT a P-gp/BCRP substrate -> fully efflux-orthogonal. No free-drug bystander (needs cleavable + transporter or non-cleavable).",
+      "orthogonality_score": "VERY HIGH on mechanism & efflux (novel MoA, non-effluxed); hepatotoxicity is the liability",
+      "clinical_precedent": "HDP-101 anti-BCMA amanitin ADC (PMID 33298585); early clinical. Novel-MoA class, no cross-resistance with any marketed ADC."
+    },
+    {
+      "class": "Anthracycline / topoisomerase-II inhibitors (NOT TOP1)",
+      "mechanism": "PNU-159682 (nemorubicin metabolite) intercalates DNA and poisons topoisomerase II -> double-strand breaks. Distinct enzyme from TOP1; different resistance genetics.",
+      "representative_warheads": [
+        "PNU-159682 (CID 9874188)"
+      ],
+      "slfn11_independent": false,
+      "efflux_substrate": "Anthracyclines are classic P-gp/MRP substrates -> efflux liability overlaps with ABCB1-driven resistance. Caution if efflux is the driver.",
+      "orthogonality_score": "MODERATE (different topoisomerase, but SLFN11-sensitive DNA damage + strong P-gp substrate reduces orthogonality)",
+      "clinical_precedent": "NMS/PNU-159682-based ADCs preclinical/early (PMID 40501953)."
+    },
+    {
+      "class": "Novel-modality payloads (Bcl-xL degraders, TLR/STING immunostimulants)",
+      "mechanism": "Bcl-xL PROTAC degraders trigger apoptosis via BH3 mimicry/degradation; TLR7/8 & STING agonists drive innate immune activation (immune-stimulating ADCs, ISACs). All orthogonal to TOP1i.",
+      "representative_warheads": [
+        "Bcl-xL degrader (e.g. AZD0466-class)",
+        "TLR7/8 agonist (e.g. BDC/SBT ISACs)",
+        "STING agonist"
+      ],
+      "slfn11_independent": true,
+      "efflux_substrate": "Variable; immunostimulants act extracellularly/endosomally so cytoplasmic efflux is less limiting.",
+      "orthogonality_score": "HIGH on mechanism (relevant to venetoclax-resistant AML case in engine scope); less mature for TNBC solid tumor",
+      "clinical_precedent": "Early clinical (ISACs, Bcl-xL ADCs); not yet approved."
+    }
+  ],
+  "primary_payload": "MMAF (monomethyl auristatin F) - tubulin inhibitor; PubChem CID 10395173. Note: MMAF-conjugates use the 'mafodotin' suffix (e.g. belantamab mafodotin); 'vedotin'/CHEMBL4594216 is the MMAE family.",
+  "primary_payload_smiles": "CC[C@H](C)[C@@H]([C@@H](CC(=O)N1CCC[C@H]1[C@@H]([C@@H](C)C(=O)N[C@@H](CC2=CC=CC=C2)C(=O)O)OC)OC)N(C)C(=O)[C@H](C(C)C)NC(=O)[C@H](C(C)C)NC",
+  "backup_payload": "Duocarmycin (seco-DUBA / minor-groove DNA alkylator, PubChem CID 46240929) for heterogeneous/moderate-density targets; PBD dimer SG3199 (CID 90132565) or IGN dimer for low-density antigens (ROR1). Novelty wildcard: alpha-amanitin (CID 9543442).",
+  "linker_recommendation": "PRIMARY: non-cleavable maleimidocaproyl (MC) thioether matched to MMAF - internalizing LIV-1/B7-H3, no released membrane-permeable catabolite -> avoids re-effluxable free drug and off-target tox; differentiates from ladiratuzumab's cleavable vc-MMAE. BACKUP: cleavable protease-sensitive Val-Cit (or GGFG) matched to the membrane-permeable duocarmycin/PBD warhead to enable bystander killing of antigen-negative TNBC cells. Avoid disulfide/hydrazone (stability + disulfide-released maytansinoids re-introduce P-gp efflux liability).",
+  "dar_recommendation": "PRIMARY MMAF: DAR 4 via site-specific conjugation (engineered cysteine/THIOMAB or glycan/enzymatic) for homogeneity, favorable PK, minimal aggregation; DAR 8 only if antigen density is limiting (MMAF's hydrophilicity tolerates high DAR with less clearance acceleration than MMAE). BACKUP ultra-potent PBD/duocarmycin: LOW DAR 2-2.7 (TI-limited, potency is not the constraint).",
+  "design_rationale": "CASE: TNBC refractory to Dato-DXd (payload = DXd, a topoisomerase-I inhibitor). Module A resistance buckets: (1) SLFN11 silencing, (2) acquired TOP1 mutations, (3) DDR upregulation, (4) ABCG2/ABCB1 efflux. The new payload must share NO biology with these buckets. KEY INSIGHT: SLFN11/DDR resistance is engaged specifically by replication-blocking DNA damage; therefore the payload classes with ZERO overlap are (a) microtubule inhibitors (act on tubulin, cause no DNA damage -> SLFN11 status is irrelevant) and (b) alpha-amanitin (RNA Pol II inhibitor, no DNA damage). DNA minor-groove alkylators/crosslinkers (PBD, duocarmycin, IGN) are TOP1-orthogonal and clinically treated as SLFN11-independent, but formally share the replication-stress axis, so they are a notch less orthogonal to the SLFN11/DDR bucket. \n\nPRIMARY = MMAF (monomethyl auristatin F) on a NON-CLEAVABLE maleimidocaproyl (MC) linker at DAR 4 (site-specific). MMAF resolves ALL FOUR buckets simultaneously: tubulin MoA is orthogonal to buckets 1-3 (no DNA damage), and MMAF's charged C-terminal phenylalanine (XLogP 2.1 vs MMAE 4.1) makes it a POOR P-gp/BCRP substrate -> orthogonal to bucket 4 (efflux). A non-cleavable linker releases only the charged lysine-MC-MMAF catabolite, which is not membrane-permeable -> no re-effluxable free drug and lower off-target tox. This DIFFERENTIATES cleanly from the stalled ladiratuzumab vedotin (LIV-1 + MMAE on a CLEAVABLE vc linker) via a different warhead (F vs E), different linker chemistry (non-cleavable vs cleavable), and an improved tolerability rationale. \n\nBACKUP = a DNA minor-groove alkylator (duocarmycin/seco-DUBA class; PBD/SG3199 or IGN dimer for the lowest-density antigens). This is the choice when the target is heterogeneous or low-density (B7-H3, ROR1) and BYSTANDER killing is required: these payloads are ultra-potent (pM-nM) and membrane-permeable, so a cleavable Val-Cit linker gives a diffusible released warhead that kills antigen-negative neighbours. Accept the tradeoffs: tighter therapeutic index and formal overlap with the replication-stress axis; pair with SLFN11-agnostic selection. Duocarmycin (SYD985) is the more TI-de-risked option; PBD/IGN reserved for the lowest antigen densities. \n\nWILDCARD (highest novelty): alpha-amanitin ADC (e.g. HDP-101 platform) - a completely novel MoA (transcription arrest), non-effluxed (XLogP -4.4), zero cross-resistance with any marketed ADC; limited by hepatotoxicity and early clinical maturity. \n\nLINKER LOGIC: internalizing target + efflux/tolerability priority -> NON-CLEAVABLE (MC/SMCC) + MMAF (no bystander, efflux-safe). Heterogeneous/low-density antigen + bystander need -> CLEAVABLE (protease Val-Cit or GGFG) + membrane-permeable payload (duocarmycin/PBD). Avoid disulfide/hydrazone here (less stable, and disulfide-released maytansinoids are P-gp substrates -> re-introduces the efflux bucket). \n\nDAR LOGIC: PRIMARY MMAF at DAR 4 via site-specific conjugation (engineered cysteine/THIOMAB or enzymatic/glycan) for a homogeneous product with good PK and minimal aggregation. DAR 8 only if antigen density is limiting - MMAF's hydrophilicity tolerates higher DAR better than MMAE (less accelerated clearance), but monitor PK. For the ultra-potent PBD/duocarmycin BACKUP, use LOW DAR (2, or 2.7 like SYD985) - potency is not the constraint, therapeutic index is.",
+  "artifacts": [
+    "payload_linker_dar.json",
+    "payload_linker_dar.md"
+  ]
+}
